@@ -3,7 +3,10 @@
     "allow": [
       "WebSearch",
       "PowerShell(git *)",
-      "PowerShell(python C:\\\\Users\\\\KCTEX--RAJESH\\\\AppData\\\\Local\\\\Temp\\\\analyze_pilot.py)"
+      "PowerShell(python C:\\\\Users\\\\KCTEX--RAJESH\\\\AppData\\\\Local\\\\Temp\\\\analyze_pilot.py)",
+      "PowerShell($rows = Import-Csv \"C:\\\\Users\\\\KCTEX--RAJESH\\\\Documents\\\\SUTD Pitchme\\\\data\\\\out\\\\metadata.csv\"; $total = $rows.Count; $tiers = $rows | Group-Object quality_tier | Select-Object Name, Count; $splits = $rows | Group-Object split | Select-Object Name, Count; $pacing = $rows | Group-Object score_pacing | Sort-Object Name | Select-Object Name, Count; $vocal = $rows | Group-Object score_vocal_delivery | Sort-Object Name | Select-Object Name, Count; $clarity = $rows | Group-Object score_clarity | Sort-Object Name | Select-Object Name, Count; $overall = $rows | Group-Object score_overall | Sort-Object Name | Select-Object Name, Count; Write-Host \"TOTAL: $total clips\"; Write-Host \"`nTIERS:\"; $tiers; Write-Host \"SPLITS:\"; $splits; Write-Host \"PACING dist:\"; $pacing; Write-Host \"VOCAL_DELIVERY dist:\"; $vocal; Write-Host \"CLARITY dist:\"; $clarity; Write-Host \"OVERALL dist:\"; $overall)",
+      "PowerShell($rows = Import-Csv \"C:\\\\Users\\\\KCTEX--RAJESH\\\\Documents\\\\SUTD Pitchme\\\\data\\\\out\\\\metadata.csv\"; $speakers = $rows | Group-Object speaker | Select-Object Name, Count | Sort-Object Count -Descending; Write-Host \"SPEAKERS \\($\\($speakers.Count\\) total\\):\"; $speakers)",
+      "PowerShell(Get-Content \"C:\\\\Users\\\\KCTEX--RAJESH\\\\Documents\\\\SUTD Pitchme\\\\data\\\\out\\\\sft_train.jsonl\" | Select-Object -First 1 | ForEach-Object { $_.Substring\\(0, [Math]::Min\\(300, $_.Length\\)\\) })"
     ]
   }
 }
