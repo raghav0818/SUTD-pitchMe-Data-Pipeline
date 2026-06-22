@@ -1,9 +1,35 @@
+# Pitchme dataset — hand-picked seed sources (verify each URL resolves before --stage download).
+# Columns: url,speaker,category,license,quality_tier
+#   url          = a SPECIFIC YouTube watch URL (https://www.youtube.com/watch?v=VIDEOID), never a channel/playlist.
+#   speaker      = stable per-person key (groups the train/test split). Use the speaker's name for single-speaker talks.
+#   category     = one of: ted, tedx, keynote, toastmasters, 3mt, meetup, classroom, student.
+#   license      = standard
+#   quality_tier = good | amateur   (keep BOTH tiers so the scorer doesn't just learn "everything is great").
+#
+# To expand whole channels/playlists into rows automatically (needs yt-dlp installed):
+#   python collect_sources.py "https://www.youtube.com/@TED/videos" --tier good --speaker-from-title --limit 20
+#   python collect_sources.py "<PLAYLIST_URL>" --tier amateur --category classroom
+# Rows below are hand-picked seeds; verify each URL resolves before running --stage download (bad URLs skip safely).
 url,speaker,category,license,quality_tier
-# ---- GOOD tier: polished speakers (TED, Toastmasters finals, keynotes) ----
-https://www.youtube.com/watch?v=REPLACE_ME_1,Jane Doe,ted,standard,good
-https://www.youtube.com/watch?v=REPLACE_ME_2,John Smith,keynote,standard,good
-# ---- AMATEUR tier: variable speakers (meetups, student demos, first-timers) ----
-https://www.youtube.com/watch?v=REPLACE_ME_3,Student A,meetup,standard,amateur
-https://www.youtube.com/watch?v=REPLACE_ME_4,Student B,classroom,standard,amateur
-# speaker = used to group the train/test split, so keep it consistent per person.
-# Delete these example rows and paste your real URLs.
+# ---- GOOD tier: polished, famous, stable (TED/TEDx, Toastmasters World Champions, keynotes) ----
+https://www.youtube.com/watch?v=iG9CE55wbtY,Ken Robinson,ted,standard,good
+https://www.youtube.com/watch?v=Ks-_Mh1QhMc,Amy Cuddy,ted,standard,good
+https://www.youtube.com/watch?v=eIho2S0ZahI,Julian Treasure,ted,standard,good
+https://www.youtube.com/watch?v=-FOCpMAww28,Chris Anderson,ted,standard,good
+https://www.youtube.com/watch?v=u4ZoJKF_VuA,Simon Sinek,tedx,standard,good
+https://www.youtube.com/watch?v=iCvmsMzlF7o,Brene Brown,ted,standard,good
+https://www.youtube.com/watch?v=UF8uR6Z6KLc,Steve Jobs,keynote,standard,good
+https://www.youtube.com/watch?v=Iqq1roF4C8s,Mohammed Qahtani,toastmasters,standard,good
+https://www.youtube.com/watch?v=v26CcifgEq4,Darren Tay,toastmasters,standard,good
+https://www.youtube.com/watch?v=xmj1LBJu_Ss,Aaron Beverly,toastmasters,standard,good
+https://www.youtube.com/watch?v=V_3MyvKjzD4,Dananjaya Hettiarachchi,toastmasters,standard,good
+# ---- AMATEUR tier: variable / novice speakers (university 3MT, meetup/Ignite, classroom student speeches) ----
+https://www.youtube.com/watch?v=dh0pJdgY6Lc,Emily Johnston,3mt,standard,amateur
+https://www.youtube.com/watch?v=PczCM3GwB4Q,Favour Nerrise,3mt,standard,amateur
+https://www.youtube.com/watch?v=zqb6Sq4Ml68,JHU 3MT 2016 winner,3mt,standard,amateur
+https://www.youtube.com/watch?v=ulFJohtaATM,Ignite MSU 2023,meetup,standard,amateur
+https://www.youtube.com/watch?v=XqYVlwUdwp4,CLS2021 Ignite R1,meetup,standard,amateur
+https://www.youtube.com/watch?v=Ve-CO1oDJDg,Student informative speech 1,classroom,standard,amateur
+https://www.youtube.com/watch?v=zXb3xsPjpiI,Student exchange speech,classroom,standard,amateur
+https://www.youtube.com/watch?v=StPSgqwCnVk,Student informative speech 2,classroom,standard,amateur
+https://www.youtube.com/watch?v=dxd9xGH09lg,Student dance speech,classroom,standard,amateur
