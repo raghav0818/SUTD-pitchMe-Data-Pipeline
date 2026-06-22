@@ -1,0 +1,9 @@
+url,speaker,category,license,quality_tier
+# ---- GOOD tier: polished speakers (TED, Toastmasters finals, keynotes) ----
+https://www.youtube.com/watch?v=REPLACE_ME_1,Jane Doe,ted,standard,good
+https://www.youtube.com/watch?v=REPLACE_ME_2,John Smith,keynote,standard,good
+# ---- AMATEUR tier: variable speakers (meetups, student demos, first-timers) ----
+https://www.youtube.com/watch?v=REPLACE_ME_3,Student A,meetup,standard,amateur
+https://www.youtube.com/watch?v=REPLACE_ME_4,Student B,classroom,standard,amateur
+# speaker = used to group the train/test split, so keep it consistent per person.
+# Delete these example rows and paste your real URLs.

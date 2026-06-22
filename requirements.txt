@@ -1,0 +1,9 @@
+yt-dlp
+openai-whisper
+pydub
+librosa
+numpy
+pandas
+pyarrow
+pyyaml
+anthropic

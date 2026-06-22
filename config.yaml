@@ -1,0 +1,23 @@
+paths:
+  root: ./data            # everything gets written under here
+  sources: ./sources.csv
+
+whisper:
+  model: base             # base | small | medium | large-v3  (bigger = slower, more accurate)
+  language: en            # set null for auto-detect
+
+segment:
+  clip_min_s: 30
+  clip_max_s: 60
+
+features:
+  # single-token fillers. "you know" / "i mean" are bigrams - see schema.md notes.
+  filler_words: [um, uh, er, ah, like, basically, actually, literally]
+
+feedback:
+  model: claude-sonnet-4-6              # or claude-haiku-4-5-20251001 for cheaper bulk labeling
+  # requires ANTHROPIC_API_KEY in your environment
+
+split:
+  ratios: [0.8, 0.1, 0.1]   # train / val / test
+  seed: 13

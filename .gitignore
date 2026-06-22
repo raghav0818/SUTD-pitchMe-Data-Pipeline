@@ -1,0 +1,11 @@
+# generated dataset artifacts (audio, clips, transcripts, outputs)
+data/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# secrets
+.env
