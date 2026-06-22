@@ -6,17 +6,17 @@ Stages (run in order, or --stage all):
     download    sources.csv      -> data/audio_raw/*.mp3          (yt-dlp)
     transcribe  audio_raw/       -> data/transcripts_raw/*.json   (whisper, word ts)
     segment     audio+transcript -> data/clips/*.mp3 + clips_meta.csv
-    features    clips/           -> data/out/features.csv         (wpm, fillers, pitch)
-    score       features.csv     -> data/out/labels.csv           (5 scores, each 1-5)
+    features    clips/           -> data/out/features.csv         (wpm, pauses, pitch)
+    score       features.csv     -> data/out/labels.csv           (4 scores, each 1-5)
     assemble    features+labels  -> metadata.parquet + speaker-grouped splits
     export      metadata         -> sft_{train,val,test}.jsonl    (instruction format)
 
 Usage:
-    python build_dataset.py --stage all
-    python build_dataset.py --stage features
+    python src/build_dataset.py --stage all
+    python src/build_dataset.py --stage features
 
 The pure helpers below use ONLY the standard library and are unit-tested in
-test_logic.py (run `python -m unittest test_logic`). All third-party imports
+test_logic.py (run `python -m unittest discover -s src -t src`). All third-party imports
 (yaml, whisper, librosa, pydub, anthropic, pandas) are done INSIDE the stage that
 needs them, so you can run one stage without installing everything.
 """
