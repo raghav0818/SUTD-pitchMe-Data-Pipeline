@@ -12,10 +12,10 @@ segment:
   max_clips_per_source: 25   # cap clips per talk so one long video can't flood a tier
 
 features:
-  # CORE disfluencies (single tokens) - these drive the fluency score.
+  # Core disfluencies (single tokens) - computed internally (um/uh/er/ah).
   core_fillers: [um, uh, er, ah, mm, hmm]
-  # Discourse markers / crutch words - tracked SEPARATELY, not the primary fluency
-  # signal. Entries with a space (e.g. "you know") are matched as bigrams.
+  # Discourse markers / crutch words - measured separately. Entries with a space
+  # (e.g. "you know") are matched as bigrams.
   discourse_markers: [like, basically, actually, literally, so, "you know", "i mean", "sort of", "kind of"]
   pause_threshold_s: 0.5     # gap (seconds) above which a silence counts as a pause
 

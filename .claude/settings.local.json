@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "WebSearch"
+      "WebSearch",
+      "PowerShell(git *)",
+      "PowerShell(python C:\\\\Users\\\\KCTEX--RAJESH\\\\AppData\\\\Local\\\\Temp\\\\analyze_pilot.py)"
     ]
   }
 }

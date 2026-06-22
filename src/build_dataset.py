@@ -26,6 +26,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 import time
 from pathlib import Path
@@ -37,6 +38,23 @@ def load_config(path="config.yaml"):
     import yaml
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def _load_dotenv(path=".env"):
+    """Load KEY=VALUE lines from a .env file into os.environ (no dependency).
+    Real environment variables take precedence over .env values."""
+    p = Path(path)
+    if not p.exists():
+        return
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, val = line.partition("=")
+        key = key.replace("export ", "").strip()
+        val = val.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, val)
 
 
 def get_paths(cfg):
@@ -108,9 +126,8 @@ def compute_text_features(words, duration_s, core_fillers, discourse_markers,
     """words: list of {'word','start','end'}. Returns a feature dict.
     Pure function with no I/O - unit tested in test_logic.py.
 
-    Fluency is driven by CORE fillers (um/uh/er/ah). Discourse markers
-    (like / you know / sort of) are counted SEPARATELY and are not the primary
-    fluency signal; they may be single tokens or bigrams.
+    Core fillers (um/uh/er/ah) and discourse markers (like / you know / sort of)
+    are measured separately; markers may be single tokens or bigrams.
     """
     n = len(words)
     norms = [normalize(w["word"]) for w in words]
@@ -206,38 +223,22 @@ def auto_pacing(wpm):
     return 1
 
 
-def auto_fluency(filler_rate):
-    """Deterministic 1-5 fluency score from CORE fillers per 100 words. A QA
-    baseline, NOT the training target. See schema.md."""
-    r = filler_rate
-    if r < 1:
-        return 5
-    if r < 2:
-        return 4
-    if r < 4:
-        return 3
-    if r < 6:
-        return 2
-    return 1
-
-
 # ----------------------- scoring prompt helpers ---------------------------
 
 SCORER_SYSTEM = (
     "You are a public-speaking delivery scorer. Given a 30-60s clip's measured "
-    "features and transcript, rate five dimensions from 1 (poor) to 5 (excellent): "
-    "pacing, fluency, vocal_delivery, clarity, overall. Ground each score in the "
-    "rubric and the measured numbers. Reply with ONLY a JSON object of the five "
+    "features and transcript, rate four dimensions from 1 (poor) to 5 (excellent): "
+    "pacing, vocal_delivery, clarity, overall. Ground each score in the "
+    "rubric and the measured numbers. Reply with ONLY a JSON object of the four "
     "integer scores."
 )
 
-DIMS = ["pacing", "fluency", "vocal_delivery", "clarity", "overall"]
+DIMS = ["pacing", "vocal_delivery", "clarity", "overall"]
 
 # Features shown to the model. Kept IDENTICAL at label time and export time, so the
 # SLM trains on exactly the input it will see at inference.
-FEATURE_KEYS = ["wpm", "filler_count", "filler_rate", "discourse_count",
-                "discourse_rate", "pause_count", "longest_pause_s",
-                "pitch_std", "pitch_cv", "energy_std"]
+FEATURE_KEYS = ["wpm", "discourse_count", "discourse_rate", "pause_count",
+                "longest_pause_s", "pitch_std", "pitch_cv", "energy_std"]
 
 
 def _render_features(row):
@@ -268,8 +269,7 @@ def _score_prompt(rubric, row):
         f"=== MEASURED FEATURES ===\n{_render_features(row)}\n\n"
         f"=== TRANSCRIPT ===\n{row.get('text', '')}\n\n"
         "Return ONLY valid JSON, no prose, no markdown fences:\n"
-        '{"pacing": 1-5, "fluency": 1-5, "vocal_delivery": 1-5, '
-        '"clarity": 1-5, "overall": 1-5}'
+        '{"pacing": 1-5, "vocal_delivery": 1-5, "clarity": 1-5, "overall": 1-5}'
     )
 
 
@@ -476,7 +476,6 @@ def stage_score(cfg, P):
             "clip_id": r["clip_id"],
             **{f"score_{k}": scores[k] for k in DIMS},
             "auto_pacing": auto_pacing(float(r.get("wpm") or 0)),
-            "auto_fluency": auto_fluency(float(r.get("filler_rate") or 0)),
             "label_source": "llm_draft",
         })
         _write_csv(out_path, labeled)  # checkpoint after every row (resumable)
@@ -567,6 +566,7 @@ def main():
     ap.add_argument("--config", default="config.yaml")
     args = ap.parse_args()
 
+    _load_dotenv()
     cfg = load_config(args.config)
     P = get_paths(cfg)
     stages = ORDER if args.stage == "all" else [args.stage]

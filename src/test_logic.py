@@ -19,7 +19,6 @@ from build_dataset import (
     chunk_words,
     speaker_grouped_split,
     auto_pacing,
-    auto_fluency,
 )
 
 
@@ -466,40 +465,6 @@ class TestAutoPacing(unittest.TestCase):
         # else 1
         for wpm in (99, 211, 0, 300):
             self.assertEqual(auto_pacing(wpm), 1, f"wpm={wpm}")
-
-
-# --------------------------------------------------------------------------- #
-# auto_fluency
-# --------------------------------------------------------------------------- #
-
-class TestAutoFluency(unittest.TestCase):
-    def test_returns_int(self):
-        self.assertIsInstance(auto_fluency(0.0), int)
-
-    def test_band_5(self):
-        # 5 if rate < 1
-        for rate in (0.0, 0.99):
-            self.assertEqual(auto_fluency(rate), 5, f"rate={rate}")
-
-    def test_band_4(self):
-        # 4 if rate < 2
-        for rate in (1.0, 1.99):
-            self.assertEqual(auto_fluency(rate), 4, f"rate={rate}")
-
-    def test_band_3(self):
-        # 3 if rate < 4
-        for rate in (2.0, 3.99):
-            self.assertEqual(auto_fluency(rate), 3, f"rate={rate}")
-
-    def test_band_2(self):
-        # 2 if rate < 6
-        for rate in (4.0, 5.99):
-            self.assertEqual(auto_fluency(rate), 2, f"rate={rate}")
-
-    def test_band_1(self):
-        # else 1
-        for rate in (6.0, 10.0):
-            self.assertEqual(auto_fluency(rate), 1, f"rate={rate}")
 
 
 if __name__ == "__main__":
